@@ -1,0 +1,20 @@
+{
+  "name": "servidor-indcomercial",
+  "description": "API REST IndComercial com Horse Framework",
+  "version": "0.1.0",
+  "homepage": "",
+  "repository": {
+    "type": "",
+    "url": "",
+    "path": ""
+  },
+  "license": "",
+  "private": true,
+  "dependencies": {
+    "horse": "^3.2.0",
+    "horse-jhonson": "^1.2.1",
+    "horse-cors": "^1.0.8",
+    "horse-compression": "^1.0.0",
+    "dataset-serialize": "^2.5.9"
+  }
+}

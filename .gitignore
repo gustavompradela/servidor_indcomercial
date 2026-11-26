@@ -1,0 +1,37 @@
+# Binarios e compilados Delphi
+*.exe
+*.dcu
+*.obj
+*.o
+*.bpl
+*.dcp
+*.map
+*.rsm
+*.tds
+Win32/
+Win64/
+Linux64/
+Android64/
+
+# Backups e historico da IDE
+__history/
+__recovery/
+*.~*
+*.bak
+*.stat
+*.identcache
+*.dsk
+*.local
+*.tvsconfig
+
+# Logs de execucao
+logs/
+*.log
+
+# Ferramentas
+graphify-out/
+.claude/settings.local.json
+
+# Configuracao local com credenciais (usar os .sample como modelo)
+config.ini
+acesso.ini

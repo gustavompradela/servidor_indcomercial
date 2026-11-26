@@ -1,0 +1,58 @@
+{
+  "info": {
+    "name": "IndComercial API - Local",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      { "key": "username", "value": "{{basicUser}}", "type": "string" },
+      { "key": "password", "value": "{{basicPassword}}", "type": "string" }
+    ]
+  },
+  "item": [
+    {
+      "name": "Public",
+      "item": [
+        { "name": "Health", "request": { "auth": { "type": "noauth" }, "method": "GET", "url": "{{baseUrl}}/health" } },
+        { "name": "Info", "request": { "auth": { "type": "noauth" }, "method": "GET", "url": "{{baseUrl}}/api/v1/info" } }
+      ]
+    },
+    {
+      "name": "Marcas",
+      "item": [
+        { "name": "Listar", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/marcas?page=1&pageSize=50&nome=" } },
+        { "name": "Obter", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/marcas/{{marcaId}}" } },
+        { "name": "Criar", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"NOME\": \"MARCA TESTE\"\n}" }, "url": "{{baseUrl}}/api/v1/marcas" } }
+      ]
+    },
+    {
+      "name": "Almoxarifados",
+      "item": [
+        { "name": "Listar", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/almoxarifados?page=1&pageSize=50&nome=" } },
+        { "name": "Criar", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"NOME\": \"ALMOXARIFADO TESTE\",\n  \"LOCALIZACAO\": \"TESTE\",\n  \"SITUACAO\": 1\n}" }, "url": "{{baseUrl}}/api/v1/almoxarifados" } }
+      ]
+    },
+    {
+      "name": "Estados",
+      "item": [
+        { "name": "Listar", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/estados?paisId={{paisId}}&nome=" } },
+        { "name": "Obter", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/estados/{{paisId}}/{{uf}}" } }
+      ]
+    },
+    {
+      "name": "Bairros",
+      "item": [
+        { "name": "Listar", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/bairros?paisId={{paisId}}&nome=&page=1&pageSize=50" } },
+        { "name": "Obter", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/bairros/{{paisId}}/{{bairroId}}" } }
+      ]
+    },
+    {
+      "name": "Municipios",
+      "item": [
+        { "name": "Listar", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/municipios?paisId={{paisId}}&estado={{uf}}&nome=&page=1&pageSize=50" } },
+        { "name": "Obter", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/municipios/{{paisId}}/{{municipioId}}" } }
+      ]
+    }
+  ]
+}
